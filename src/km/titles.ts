@@ -6,7 +6,7 @@ import * as hyperactiv from "hyperactiv";
 
 export const config = hyperactiv.default.observe({
     ask: {
-        fim: {
+        predictions: {
             model: "",
         },
         rewrite: {
@@ -16,37 +16,37 @@ export const config = hyperactiv.default.observe({
             model: "",
         },
         qwen: {
-            fim_reasoning_level: "",
+            predictions_reasoning_level: "",
             rewrite_reasoning_level: "",
             agents_reasoning_level: "",
         },
         gemma4: {
-            fim_reasoning_level: "",
+            predictions_reasoning_level: "",
             rewrite_reasoning_level: "",
             agents_reasoning_level: "",
         },
         deepseek: {
-            fim_reasoning_level: "",
+            predictions_reasoning_level: "",
             rewrite_reasoning_level: "",
             agents_reasoning_level: "",
         },
         inkling2: {
-            fim_reasoning_level: "",
+            predictions_reasoning_level: "",
             rewrite_reasoning_level: "",
             agents_reasoning_level: "",
         }, 
         gptoss: {
-            fim_reasoning_level: "",
+            predictions_reasoning_level: "",
             rewrite_reasoning_level: "",
             agents_reasoning_level: "",
         }, 
         glm: {
-            fim_reasoning_level: "",
+            predictions_reasoning_level: "",
             rewrite_reasoning_level: "",
             agents_reasoning_level: "",
         },
         muse: {
-            fim_reasoning_level: "",
+            predictions_reasoning_level: "",
             rewrite_reasoning_level: "",
             agents_reasoning_level: "",
         }
@@ -98,8 +98,8 @@ export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, s
                 || else_default()
         }
         try {
-            if (type == "fim_model") {
-                agent_selection(config?.ask?.fim?.model, "pred/")
+            if (type == "predictions_model") {
+                agent_selection(config?.ask?.predictions?.model, "pred/")
             }
             else if (type == "rewrite_model") {
                 agent_selection(config?.ask?.rewrite?.model, "re/")
@@ -113,9 +113,9 @@ export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, s
                 action.setTitle(`rewrite/\n${level.toUpperCase()}`);
                 action.setImage(black_dataUrl);
             }
-            else if (type == "fim_reasoning_level") {
-                const model = config?.ask?.fim?.model;
-                const level = (config?.ask as any)[model].fim_reasoning_level || "";
+            else if (type == "predictions_reasoning_level") {
+                const model = config?.ask?.predictions?.model;
+                const level = (config?.ask as any)[model].predictions_reasoning_level || "";
                 action.setTitle(`pred/\n${level.toUpperCase()}`);
                 action.setImage(black_dataUrl);
             }
