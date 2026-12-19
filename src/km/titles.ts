@@ -45,7 +45,7 @@ export const config = hyperactiv.default.observe({
             rewrite_reasoning_level: "",
             agents_reasoning_level: "",
         },
-        muse: {
+        glimmer: {
             predictions_reasoning_level: "",
             rewrite_reasoning_level: "",
             agents_reasoning_level: "",
@@ -93,7 +93,7 @@ export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, s
                 || configureActionFromModel("gemma", "./icons/250px-Gemma_icon.png")
                 || configureActionFromModel("deepseek", "./icons/deepseek-whale-only.svg.png")
                 || configureActionFromModel("glm", "./icons/glm.svg")
-                || configureActionFromModel("muse", "./icons/muse-orbit.png")
+                || configureActionFromModel("glimmer", "./icons/muse-orbit.png")
                 // leave inkling2 to use text only
                 || else_default()
         }
