@@ -6,8 +6,12 @@ import * as hyperactiv from "hyperactiv";
 
 export const config = hyperactiv.default.observe({
     ask: {
+        rag: {
+            enabled: false,
+        },
         predictions: {
             model: "",
+            enabled: false,
         },
         rewrite: {
             model: "",
@@ -123,6 +127,16 @@ export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, s
                 const model = config?.ask?.agents?.model;
                 const level = (config?.ask as any)[model].agents_reasoning_level || "";
                 action.setTitle(`agents/\n${level.toUpperCase()}`);
+                action.setImage(black_dataUrl);
+            }
+            else if (type == "rag") {
+                const enabled = config?.ask?.rag?.enabled ?? false;
+                action.setTitle(`rag/\n${enabled ? "ON" : "OFF"}`);
+                action.setImage(black_dataUrl);
+            }
+            else if (type == "fim") {
+                const enabled = config?.ask?.predictions?.enabled ?? false;
+                action.setTitle(`fim/\n${enabled ? "ON" : "OFF"}`);
                 action.setImage(black_dataUrl);
             }
             else if (type == "none") {

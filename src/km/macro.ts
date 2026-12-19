@@ -12,6 +12,7 @@ import {
     DidReceiveSettingsEvent,
 } from "@elgato/streamdeck";
 import { KeyboardMaestroHelper } from './client';
+import { NvimHelper, dynamicTypeToNvimExpr } from '../nvim/client';
 import { config, update_dynamic_button } from "./titles";
 
 export type TriggerMacroSettings = {
@@ -31,12 +32,32 @@ export class TriggerMacro extends SingletonAction<TriggerMacroSettings> {
     }
 
     override async onKeyDown(ev: KeyDownEvent<TriggerMacroSettings>): Promise<void> {
-        const { settings } = ev.payload;
-        // FYI can store state, IIAC across restarts too? 
-        // settings.count = (settings.count ?? 0) + settings.increment
+        const { settings } = ev.payload; // used to have settings.macro_uuid from my selection, we don't need that now that we send neovim the code based on the button type! much better
 
+        // * Direct-to-nvim path: send the command to the focused nvim instance.
+        //   dynamic_type maps to a known ask-openai action; otherwise the
+        //   button's parameter is treated as a raw Lua expression to evaluate.
+        //   FYI I would prefer to keep code out of streamdeck buttons... just use dynamic type I think right?
+        //    and always map it here? fuck that's a mess too.. oh well...
+        const mappedExpression = dynamicTypeToNvimExpr(settings.dynamic_type);
+        streamDeck.logger.info(`nvim mappedExpression = ${mappedExpression}`);
+        const nvimExpression = mappedExpression ?? settings.parameter;
+        streamDeck.logger.info(`nvim settings.parameter = ${settings.parameter}`);
+        streamDeck.logger.info(`nvim nvimExpression = ${nvimExpression}`);
+        if (nvimExpression) {
+            const sent = await NvimHelper.execute(nvimExpression);
+            if (sent) {
+                return;
+            }
+            streamDeck.logger.error("NVIM send failed... see logs above");
+            await ev.action.showAlert();
+            return; // FYI DO NOT FALLBACK TO KM macros on these buttons... just fail sending and stop
+        }
+
+        // !!! FOR NVIM buttons, move to using nvim expressions... do not use KM macros unless a really good reason... we don't need indirect bullshit to confuse troubleshooting
         if (!settings.macro_uuid) {
-            streamDeck.logger.error("No macro UUID set, aborting.");
+            streamDeck.logger.error("No macro UUID set (and no nvim expression) so there's no handler for this button... aborting.");
+            await ev.action.showAlert();
             return;
         }
 
