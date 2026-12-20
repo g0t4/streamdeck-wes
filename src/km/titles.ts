@@ -74,8 +74,8 @@ function enabledButtonDataUrl(fillColor: string, firstLine: string, secondLine?:
 }
 const rag_on_dataUrl = enabledButtonDataUrl("#a6e3a1", "Semantic", "Grep", 18);
 const rag_off_dataUrl = enabledButtonDataUrl("black", "Semantic", "Grep", 18, "#ffffff");
-const fim_on_dataUrl = enabledButtonDataUrl("#f38ba8", "Edit", "Predict");
-const fim_off_dataUrl = enabledButtonDataUrl("black", "Edit", "Predict", 20, "#ffffff");
+const fim_on_dataUrl = enabledButtonDataUrl("#f38ba8", "Edit", "Predict", 18);
+const fim_off_dataUrl = enabledButtonDataUrl("black", "Edit", "Predict", 18, "#ffffff");
 
 export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, settings: TriggerMacroSettings) {
     // TODO if any issues from hyperactiv, rip it out and put back the simple loop on settings changes... for 3 buttons is perfectly fine!
