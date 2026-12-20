@@ -131,19 +131,22 @@ export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, s
             else if (type == "rewrite_reasoning_level") {
                 const model = config?.ask?.rewrite?.model;
                 const level = (config?.ask as any)[model].rewrite_reasoning_level || "";
-                action.setTitle(`rewrite/\n${level.toUpperCase()}`);
+                const displayLevel = level ? level.toUpperCase() : "—";
+                action.setTitle(displayLevel);
                 action.setImage(black_dataUrl);
             }
             else if (type == "predictions_reasoning_level") {
                 const model = config?.ask?.predictions?.model;
                 const level = (config?.ask as any)[model].predictions_reasoning_level || "";
-                action.setTitle(`pred/\n${level.toUpperCase()}`);
+                const displayLevel = level ? level.toUpperCase() : "—";
+                action.setTitle(displayLevel);
                 action.setImage(black_dataUrl);
             }
             else if (type == "agents_reasoning_level") {
                 const model = config?.ask?.agents?.model;
                 const level = (config?.ask as any)[model].agents_reasoning_level || "";
-                action.setTitle(`agents/\n${level.toUpperCase()}`);
+                const displayLevel = level ? level.toUpperCase() : "—";
+                action.setTitle(displayLevel);
                 action.setImage(black_dataUrl);
             }
             else if (type == "rag") {
