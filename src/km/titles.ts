@@ -60,8 +60,12 @@ export const config = hyperactiv.default.observe({
 const black_svg = `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="100%" height="100%" fill="black"/></svg>`;
 const black_dataUrl = `data:image/svg+xml;base64,${Buffer.from(black_svg).toString('base64')}`;
 
-const green_svg = `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="100%" height="100%" fill="#22c55e"/></svg>`;
-const green_dataUrl = `data:image/svg+xml;base64,${Buffer.from(green_svg).toString('base64')}`;
+// dotfiles wes palette (tools/wes_package/wes/syntax/palette.yaml):
+//   diff_add: #a6e3a1 (bright green), background: #1f2229 (dark)
+// setTitle() has no font-color option, so the ON text is baked into the
+// image in the palette background color instead of using the overlay title.
+const rag_on_svg = `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="100%" height="100%" fill="#a6e3a1"/><text x="36" y="30" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1f2229">rag/</text><text x="36" y="54" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1f2229">ON</text></svg>`;
+const rag_on_dataUrl = `data:image/svg+xml;base64,${Buffer.from(rag_on_svg).toString('base64')}`;
 
 export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, settings: TriggerMacroSettings) {
     // TODO if any issues from hyperactiv, rip it out and put back the simple loop on settings changes... for 3 buttons is perfectly fine!
@@ -134,9 +138,13 @@ export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, s
             }
             else if (type == "rag") {
                 const isRagEnabled = config?.ask?.rag?.enabled ?? false;
-                action.setTitle(`rag/\n${isRagEnabled ? "ON" : "OFF"}`);
-                const ragBackground = isRagEnabled ? green_dataUrl : black_dataUrl;
-                action.setImage(ragBackground);
+                if (isRagEnabled) {
+                    action.setTitle("");
+                    action.setImage(rag_on_dataUrl);
+                } else {
+                    action.setTitle("rag/\nOFF");
+                    action.setImage(black_dataUrl);
+                }
             }
             else if (type == "fim") {
                 const enabled = config?.ask?.predictions?.enabled ?? false;
