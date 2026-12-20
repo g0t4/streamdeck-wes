@@ -96,17 +96,16 @@ export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, s
             return;
         }
 
-        function agent_selection(model: string, title_prefix: string) {
+        function agent_selection(model: string) {
             function configureActionFromModel(model_prefix: string, iconPath: string): boolean {
                 if (!model.startsWith(model_prefix))
                     return false;
                 action.setImage(iconPath);
-                const version = model.replace(model_prefix, "");
-                action.setTitle(`${title_prefix}${version}`);
+                action.setTitle("");
                 return true;
             }
             function else_default() {
-                action.setTitle(`${title_prefix}${model}`);
+                action.setTitle(model);
                 action.setImage(black_dataUrl);
             }
             configureActionFromModel("qwen", "./icons/qwen.svg")
@@ -120,13 +119,13 @@ export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, s
         }
         try {
             if (type == "predictions_model") {
-                agent_selection(config?.ask?.predictions?.model, "pred/")
+                agent_selection(config?.ask?.predictions?.model)
             }
             else if (type == "rewrite_model") {
-                agent_selection(config?.ask?.rewrite?.model, "re/")
+                agent_selection(config?.ask?.rewrite?.model)
             }
             else if (type == "agents_model") {
-                agent_selection(config?.ask?.agents?.model, "agents/")
+                agent_selection(config?.ask?.agents?.model)
             }
             else if (type == "rewrite_reasoning_level") {
                 const model = config?.ask?.rewrite?.model;
