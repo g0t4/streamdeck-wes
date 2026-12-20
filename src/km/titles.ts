@@ -72,7 +72,7 @@ function enabledButtonDataUrl(fillColor: string, firstLine: string, secondLine?:
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="100%" height="100%" fill="${fillColor}"/><text x="36" y="${firstLineY}" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1f2229">${firstLine}</text>${secondLineText}</svg>`;
     return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
-const rag_on_dataUrl = enabledButtonDataUrl("#a6e3a1", "rag/");
+const rag_on_dataUrl = enabledButtonDataUrl("#a6e3a1", "Semantic", "Grep");
 const fim_on_dataUrl = enabledButtonDataUrl("#f38ba8", "Edit", "Predict");
 
 export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, settings: TriggerMacroSettings) {
@@ -150,7 +150,7 @@ export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, s
                     action.setTitle("");
                     action.setImage(rag_on_dataUrl);
                 } else {
-                    action.setTitle("rag/");
+                    action.setTitle("Semantic\nGrep");
                     action.setImage(black_dataUrl);
                 }
             }
