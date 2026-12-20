@@ -65,14 +65,14 @@ const black_dataUrl = `data:image/svg+xml;base64,${Buffer.from(black_svg).toStri
 //   background: #1f2229 (dark)
 // setTitle() has no font-color option, so the ON text is baked into the
 // image in the palette background color instead of using the overlay title.
-function enabledButtonDataUrl(fillColor: string, firstLine: string, secondLine?: string): string {
+function enabledButtonDataUrl(fillColor: string, firstLine: string, secondLine?: string, fontSize: number = 20): string {
     const hasSecondLine = secondLine !== undefined;
     const firstLineY = hasSecondLine ? 30 : 42;
-    const secondLineText = hasSecondLine ? `<text x="36" y="54" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1f2229">${secondLine}</text>` : "";
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="100%" height="100%" fill="${fillColor}"/><text x="36" y="${firstLineY}" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1f2229">${firstLine}</text>${secondLineText}</svg>`;
+    const secondLineText = hasSecondLine ? `<text x="36" y="54" text-anchor="middle" font-family="sans-serif" font-size="${fontSize}" font-weight="bold" fill="#1f2229">${secondLine}</text>` : "";
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="100%" height="100%" fill="${fillColor}"/><text x="36" y="${firstLineY}" text-anchor="middle" font-family="sans-serif" font-size="${fontSize}" font-weight="bold" fill="#1f2229">${firstLine}</text>${secondLineText}</svg>`;
     return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
-const rag_on_dataUrl = enabledButtonDataUrl("#a6e3a1", "Semantic", "Grep");
+const rag_on_dataUrl = enabledButtonDataUrl("#a6e3a1", "Semantic", "Grep", 18);
 const fim_on_dataUrl = enabledButtonDataUrl("#f38ba8", "Edit", "Predict");
 
 export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, settings: TriggerMacroSettings) {
