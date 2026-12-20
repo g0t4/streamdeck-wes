@@ -61,11 +61,16 @@ const black_svg = `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72
 const black_dataUrl = `data:image/svg+xml;base64,${Buffer.from(black_svg).toString('base64')}`;
 
 // dotfiles wes palette (tools/wes_package/wes/syntax/palette.yaml):
-//   diff_add: #a6e3a1 (bright green), background: #1f2229 (dark)
+//   diff_add: #a6e3a1 (bright green), diff_delete: #f38ba8 (pink),
+//   background: #1f2229 (dark)
 // setTitle() has no font-color option, so the ON text is baked into the
 // image in the palette background color instead of using the overlay title.
-const rag_on_svg = `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="100%" height="100%" fill="#a6e3a1"/><text x="36" y="30" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1f2229">rag/</text><text x="36" y="54" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1f2229">ON</text></svg>`;
-const rag_on_dataUrl = `data:image/svg+xml;base64,${Buffer.from(rag_on_svg).toString('base64')}`;
+function enabledButtonDataUrl(fillColor: string, firstLine: string, secondLine: string): string {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="100%" height="100%" fill="${fillColor}"/><text x="36" y="30" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1f2229">${firstLine}</text><text x="36" y="54" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1f2229">${secondLine}</text></svg>`;
+    return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+}
+const rag_on_dataUrl = enabledButtonDataUrl("#a6e3a1", "rag/", "ON");
+const fim_on_dataUrl = enabledButtonDataUrl("#f38ba8", "Edit", "Predict");
 
 export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, settings: TriggerMacroSettings) {
     // TODO if any issues from hyperactiv, rip it out and put back the simple loop on settings changes... for 3 buttons is perfectly fine!
@@ -147,9 +152,14 @@ export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, s
                 }
             }
             else if (type == "fim") {
-                const enabled = config?.ask?.predictions?.enabled ?? false;
-                action.setTitle(`fim/\n${enabled ? "ON" : "OFF"}`);
-                action.setImage(black_dataUrl);
+                const isFimEnabled = config?.ask?.predictions?.enabled ?? false;
+                if (isFimEnabled) {
+                    action.setTitle("");
+                    action.setImage(fim_on_dataUrl);
+                } else {
+                    action.setTitle("Edit\nPredict");
+                    action.setImage(black_dataUrl);
+                }
             }
             else if (type == "none") {
                 action.setTitle("none");
