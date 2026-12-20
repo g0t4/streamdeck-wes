@@ -60,6 +60,9 @@ export const config = hyperactiv.default.observe({
 const black_svg = `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="100%" height="100%" fill="black"/></svg>`;
 const black_dataUrl = `data:image/svg+xml;base64,${Buffer.from(black_svg).toString('base64')}`;
 
+const green_svg = `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="100%" height="100%" fill="#22c55e"/></svg>`;
+const green_dataUrl = `data:image/svg+xml;base64,${Buffer.from(green_svg).toString('base64')}`;
+
 export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, settings: TriggerMacroSettings) {
     // TODO if any issues from hyperactiv, rip it out and put back the simple loop on settings changes... for 3 buttons is perfectly fine!
     if (action.hyperactiv_state) {
@@ -130,9 +133,10 @@ export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, s
                 action.setImage(black_dataUrl);
             }
             else if (type == "rag") {
-                const enabled = config?.ask?.rag?.enabled ?? false;
-                action.setTitle(`rag/\n${enabled ? "ON" : "OFF"}`);
-                action.setImage(black_dataUrl);
+                const isRagEnabled = config?.ask?.rag?.enabled ?? false;
+                action.setTitle(`rag/\n${isRagEnabled ? "ON" : "OFF"}`);
+                const ragBackground = isRagEnabled ? green_dataUrl : black_dataUrl;
+                action.setImage(ragBackground);
             }
             else if (type == "fim") {
                 const enabled = config?.ask?.predictions?.enabled ?? false;
