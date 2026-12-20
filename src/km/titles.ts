@@ -29,7 +29,7 @@ export const config = hyperactiv.default.observe({
             rewrite_reasoning_level: "",
             agents_reasoning_level: "",
         },
-        deepseek: {
+        ds4: {
             predictions_reasoning_level: "",
             rewrite_reasoning_level: "",
             agents_reasoning_level: "",
@@ -111,7 +111,7 @@ export function update_dynamic_button(action: KeyAction<TriggerMacroSettings>, s
             configureActionFromModel("qwen", "./icons/qwen.svg")
                 || configureActionFromModel("gptoss", "./icons/openai-light.svg")
                 || configureActionFromModel("gemma", "./icons/250px-Gemma_icon.png")
-                || configureActionFromModel("deepseek", "./icons/deepseek-whale-only.svg.png")
+                || configureActionFromModel("ds4", "./icons/deepseek-whale-only.svg.png")
                 || configureActionFromModel("glm", "./icons/glm.svg")
                 || configureActionFromModel("glimmer", "./icons/muse-orbit.png")
                 // leave inkling2 to use text only
