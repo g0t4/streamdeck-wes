@@ -1,9 +1,11 @@
 import { streamDeck, LogLevel } from "@elgato/streamdeck";
 import { exec } from 'child_process';
+import { execFile } from 'child_process';
 import { promisify } from 'util';
 import plist from 'plist'
 
 const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 
 export interface MacroGroup {
     name: string;
@@ -81,14 +83,19 @@ export class KeyboardMaestroHelper {
             // https://wiki.keyboardmaestro.com/manual/Scripting#Controlling_Keyboard_Maestro_Engine_via_Scripting
             // get/set variables: https://wiki.keyboardmaestro.com/AppleScript
 
-            let script = `tell application "Keyboard Maestro Engine" to do script "${macro_uuid}"`;
+            // Build the AppleScript. JSON.stringify produces a string that is also a valid
+            // AppleScript string literal (it escapes ", \, \n, \t, etc.), so parameters with
+            // quotes/backslashes/etc. round-trip safely. The whole script is then passed as a
+            // single argv element via execFile -- NO shell, so no shell quoting to get wrong.
+            // (The old hand-rolled bash single-quote + \" escaping broke on any ' or lone \.)
+            // See scripts/test-km-param.mjs for the test harness.
+            let script = `tell application "Keyboard Maestro Engine" to do script ${JSON.stringify(macro_uuid)}`;
 
             if (parameter) {
-                const escaped = parameter.replace(/"/g, '\\"');
-                script += ` with parameter "${escaped}"`;
+                script += ` with parameter ${JSON.stringify(parameter)}`;
             }
 
-            const { stdout, stderr } = await execAsync(`osascript -e '${script}'`);
+            const { stdout, stderr } = await execFileAsync('osascript', ['-e', script]);
             if (stderr) {
                 streamDeck.logger.error('Error executing macro:', stderr);
                 return
