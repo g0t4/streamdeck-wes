@@ -34,16 +34,25 @@ export class TriggerMacro extends SingletonAction<TriggerMacroSettings> {
     override async onKeyDown(ev: KeyDownEvent<TriggerMacroSettings>): Promise<void> {
         const { settings } = ev.payload; // used to have settings.macro_uuid from my selection, we don't need that now that we send neovim the code based on the button type! much better
 
-        // * Direct-to-nvim path: send the command to the focused nvim instance.
-        //   dynamic_type maps to a known ask-openai action; otherwise the
-        //   button's parameter is treated as a raw Lua expression to evaluate.
-        //   FYI I would prefer to keep code out of streamdeck buttons... just use dynamic type I think right?
-        //    and always map it here? fuck that's a mess too.. oh well...
-        const mappedExpression = dynamicTypeToNvimExpr(settings.dynamic_type);
-        streamDeck.logger.info(`nvim mappedExpression = ${mappedExpression}`);
-        const nvimExpression = mappedExpression ?? settings.parameter;
-        streamDeck.logger.info(`nvim settings.parameter = ${settings.parameter}`);
-        streamDeck.logger.info(`nvim nvimExpression = ${nvimExpression}`);
+        // FYI there are TWO button types:
+        // - dynamic_type buttons
+        //   specifies an action that maps to code in neovim (could be expanded later but for now is a neovim only scenario)
+        //   also maps to how to show the button (hence dynamic type)
+        // - KM macro buttons
+        //   if NONE for dynamic_type (not set / or literally NONE value which might also be not set IIRC)
+        //   then settings.macro_uuid + settings.parameter (optional) define what to run
+        //   this includes 'Run HS Lua...' macro + parameter has smth like `StreamDeckDmxOff()` 
+        //   but there are also other macros I have setup like 'nvim - normal mode' ... that dispatches by typing parameter
+        //     this macro should just be folded into this plugin IMO and hard code the action under a dynamic type button
+        //   long term I'd rather just hardcode actions here and pick from a list of types and not even bother with KM macros
+        //   BUT, I am also using this button as a bridge to my own KM macro trigger... so no pressure to do that any time soon (or maybe not at all) 
+        //   
+        streamDeck.logger.info(`dynamic_type: ${settings.dynamic_type}`);
+        streamDeck.logger.info(`parameter = ${settings.parameter}`);
+
+        // * if dynamic_type is set then we won't be using KM macro, nor parameter values
+        const nvimExpression = dynamicTypeToNvimExpr(settings.dynamic_type);
+        streamDeck.logger.info(`nvimExpression = ${nvimExpression}`);
         if (nvimExpression) {
             const sent = await NvimHelper.execute(nvimExpression);
             if (sent) {
@@ -54,7 +63,7 @@ export class TriggerMacro extends SingletonAction<TriggerMacroSettings> {
             return; // FYI DO NOT FALLBACK TO KM macros on these buttons... just fail sending and stop
         }
 
-        // !!! FOR NVIM buttons, move to using nvim expressions... do not use KM macros unless a really good reason... we don't need indirect bullshit to confuse troubleshooting
+        // * ELSE this is a Keyboard Maestro macro trigger button with an optional parameter to pass
         if (!settings.macro_uuid) {
             streamDeck.logger.error("No macro UUID set (and no nvim expression) so there's no handler for this button... aborting.");
             await ev.action.showAlert();
