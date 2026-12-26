@@ -12,6 +12,24 @@
             https://sdpi-components.dev/docs/components
             https://github.com/geekyeggo/sdpi-components
             -->
+        <sdpi-item label="dynamic type">
+            <sdpi-select
+                setting="dynamic_type"
+                placeholder="Please choose a dynamic button type">
+                <optgroup label="ask-openai.nvim">
+                    <option value="predictions_model">Predictions Model</option>
+                    <option value="rewrite_model">Rewrite Model</option>
+                    <option value="agents_model">Agents Model</option>
+                    <option value="predictions_reasoning_level">Predictions Reasoning Level</option>
+                    <option value="rewrite_reasoning_level">Rewrite Reasoning Level</option>
+                    <option value="agents_reasoning_level">Agents Reasoning Level</option>
+                    <option value="rag">Toggle RAG</option>
+                    <option value="fim">Toggle FIM</option>
+                    <option value="test">TEST</option>
+                </optgroup>
+                <option value="none">NONE</option>
+            </sdpi-select>
+        </sdpi-item>
         <fieldset style="border: 1px solid #666; border-radius: 4px; margin-bottom: 12px; padding: 8px 10px;">
             <legend style="padding: 0 6px; font-size: 11px; font-weight: bold;">KM macro</legend>
             <div style="font-size: 10px; color: #999; margin-bottom: 8px;">
@@ -31,23 +49,5 @@
                     placeholder=""></sdpi-textfield>
             </sdpi-item>
         </fieldset>
-        <sdpi-item label="type">
-            <sdpi-select
-                setting="dynamic_type"
-                placeholder="Please choose a dynamic button type">
-                <optgroup label="ask-openai.nvim">
-                    <option value="predictions_model">Predictions Model</option>
-                    <option value="rewrite_model">Rewrite Model</option>
-                    <option value="agents_model">Agents Model</option>
-                    <option value="predictions_reasoning_level">Predictions Reasoning Level</option>
-                    <option value="rewrite_reasoning_level">Rewrite Reasoning Level</option>
-                    <option value="agents_reasoning_level">Agents Reasoning Level</option>
-                    <option value="rag">Toggle RAG</option>
-                    <option value="fim">Toggle FIM</option>
-                    <option value="test">TEST</option>
-                </optgroup>
-                <option value="none">NONE</option>
-            </sdpi-select>
-        </sdpi-item>
     </body>
 </html>
