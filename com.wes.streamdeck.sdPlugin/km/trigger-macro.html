@@ -12,19 +12,25 @@
             https://sdpi-components.dev/docs/components
             https://github.com/geekyeggo/sdpi-components
             -->
-        <sdpi-item label="parameter (%TriggerValue%)"> 
-            <sdpi-textfield
-                setting="parameter"
-                placeholder=""></sdpi-textfield>
-        </sdpi-item>
-        <sdpi-item label="macro">
-            <sdpi-select
-                setting="macro_uuid"
-                placeholder="Please choose a macro"
-                show-refresh="true"
-                datasource="list-macros">
-            </sdpi-select>
-        </sdpi-item>
+        <fieldset style="border: 1px solid #666; border-radius: 4px; margin-bottom: 12px; padding: 8px 10px;">
+            <legend style="padding: 0 6px; font-size: 11px; font-weight: bold;">KM macro</legend>
+            <div style="font-size: 10px; color: #999; margin-bottom: 8px;">
+                Only used when type is NONE. Ignored if a dynamic_type is set.
+            </div>
+            <sdpi-item label="macro">
+                <sdpi-select
+                    setting="macro_uuid"
+                    placeholder="Please choose a macro"
+                    show-refresh="true"
+                    datasource="list-macros">
+                </sdpi-select>
+            </sdpi-item>
+            <sdpi-item label="parameter (%TriggerValue%)">
+                <sdpi-textfield
+                    setting="parameter"
+                    placeholder=""></sdpi-textfield>
+            </sdpi-item>
+        </fieldset>
         <sdpi-item label="type">
             <sdpi-select
                 setting="dynamic_type"
